@@ -32,6 +32,9 @@ REQUIRED_CHANNELS = {"username": "@KAXYAPXAYUSH_ERA" }
 PREMIUM_PRICES = {7: 50, 30: 100}
 
 logging.basicConfig(format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", level=logging.INFO)
+# httpx logs full request URLs, which contain the bot token
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 active_tasks, bot_username = {}, None
 
